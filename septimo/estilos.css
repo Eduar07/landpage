@@ -1,0 +1,186 @@
+:root {
+    --c1: #FF6B6B;
+    --c2: #FFA94D;
+    --c3: #FFD43B;
+    --c4: #69DB7C;
+    --c5: #38D9A9;
+    --c6: #4DABF7;
+    --c7: #5C7CFA;
+    --c8: #9775FA;
+    --c9: #F783AC;
+    --f: #252525a8;
+    --c10: white;
+} 
+*{
+padding: 0;
+margin: 0;
+box-sizing: border-box;
+font-family: geo;
+}
+.lang8{
+    width: 100vw;
+    height:100vh;
+    display: flex;
+    flex-direction: column;
+    gap:70px;
+}
+.section_lang8{
+
+width: 100%;
+height: 40%;
+display: flex;
+flex-direction: row;
+gap:72px;
+padding-left: 72px;
+padding-right: 72px;
+}
+
+.section_lang8 .section1{
+  
+  width: 31%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  
+}
+
+
+.section_lang8 .section1 .palabra{
+      width: 40%;
+      height: 60%;
+      align-self: center;
+      margin-top: 80px;
+  }
+
+.section_lang8 .section2{
+   
+    height: 100%;
+    width: 38%;
+  }
+
+.section_lang8 .section3{
+   
+    height: 100%;
+    width: 31%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section3 .palabra{
+      width: 40%;
+      height: 60%;
+      align-self: center;
+      margin-bottom: 50px;
+  }
+ .section_lang8 .section2{
+         display: flex;
+         flex-direction: column;
+         justify-content:space-around;
+         text-align: center;
+ }
+ .section_lang8 .section2 h3{
+     font-size:  72px;
+     color: black;
+ }
+ .section_lang8 .section2 button{
+    font-size:  20px;
+    color: black;
+    max-width: 80px;
+    padding: 5px;
+    background-color: black;
+    color: white;
+    align-self: center;
+    border-radius: 10px;
+}
+.section_lang8 .section2 button:hover{
+   cursor: pointer;
+   background-color: white;
+   color: black;
+}
+
+/*seccion 2 hijo*/
+
+.section_lang8_segundo{
+
+width: 100%;
+height: 60%;
+display: flex;
+flex-direction: row;
+gap:28px;
+padding-left: 110px;
+
+
+}
+.section_lang8_segundo .grid1{
+ 
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.section_lang8_segundo .grid1 span{
+ 
+  padding-bottom: 12px;
+  font-size: 22px;
+}
+
+.grid1 .botton_bajo::after {
+  content: "";
+  display: block;
+  width: 150px;
+  height: 5px;
+  background-color: black;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+.section_lang8_segundo .grid2{
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    gap: 18px;
+   
+}
+
+
+.section_lang8_segundo .grid3{
+    
+     display: flex;
+    flex-direction: column;
+    justify-content: start;
+}
+.section_lang8_segundo .grid4{
+
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    gap: 20px;
+
+}
+.section_lang8_segundo .grid5{
+   
+    display: flex;
+    flex-direction: column;
+   justify-content: flex-end;
+}
+.section_lang8_segundo .grid5{
+    
+    display: flex;
+    flex-direction: column;
+   justify-content: flex-end;
+}
+.section_lang8_segundo .grid5 span{
+  margin-top: 20px;
+}
+
+.grid5 .bit:after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 5px;
+  background-color: black;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+.grid5 span{
+ align-self: flex-end;
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walk Through The World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text-color: #2b2b2b;
+            --button-bg: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Contenido principal */
+        .main-content {
+            z-index: 10;
+            max-width: 600px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .main-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        
+        .main-content p {
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--button-bg);
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #333333;
+            transform: scale(1.05);
+        }
+
+        /* Imagen de fondo */
+        .background-image {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50vh;
+            object-fit: cover;
+            object-position: bottom;
+            z-index: 1;
+        }
+
+        /* Media Queries para responsividad */
+        @media (max-width: 768px) {
+            .main-content h1 {
+                font-size: 2.5rem;
+            }
+            .background-image {
+                height: 40vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="main-content">
+        <h1>Walk through the world with us</h1>
+        <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed id elementum. Quam vel aliquam sit vulputate. Faucibus nec gravida ipsum pulvinar vel.
+        </p>
+        <a href="#" class="cta-button">Get started</a>
+    </main>
+
+    <img src="https://i.imgur.com/kP859nC.jpeg" alt="Persona caminando en un vasto paisaje minimalista" class="background-image">
+
+</body>
+</html>

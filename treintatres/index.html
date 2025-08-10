@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga Club - Improve your mind-muscle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ESTILOS GENERALES Y RESETEO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Evita el scroll ya que es un diseño de pantalla completa */
+        }
+
+        /* --- CONTENEDOR PRINCIPAL HERO --- */
+        .hero-section {
+            height: 100vh; /* Ocupa toda la altura de la pantalla */
+            width: 100vw; /* Ocupa todo el ancho de la pantalla */
+            
+            /* Imagen de fondo */
+            background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1820&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            
+            /* Usamos Grid para posicionar los elementos superpuestos */
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Dos columnas de igual tamaño */
+            align-items: center; /* Centra los items verticalmente */
+            padding: 0 5%; /* Espaciado en los lados */
+            gap: 30px;
+        }
+
+        /* --- PANEL DE INFORMACIÓN (IZQUIERDA) --- */
+        .info-panel {
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 500px;
+            
+            /* Efecto "Glassmorphism" o vidrio esmerilado */
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px); /* Para compatibilidad con Safari */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .info-panel .sub-heading {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f0f0f0;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-panel h1 {
+            font-size: 52px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .info-panel p {
+            font-size: 16px;
+            color: #e0e0e0;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .info-panel .cta-button {
+            background-color: #4A90E2;
+            color: #ffffff;
+            border: none;
+            padding: 15px 35px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.4);
+        }
+
+        .info-panel .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.5);
+        }
+
+
+        /* --- GALERÍA DE IMÁGENES (DERECHA) --- */
+        .image-gallery {
+            display: flex;
+            flex-direction: column; /* Apila las imágenes verticalmente */
+            gap: 20px; /* Espacio entre las imágenes */
+            justify-self: center; /* Centra la galería en su columna del grid */
+        }
+        
+        .gallery-image {
+            width: 280px;
+            height: 190px;
+            object-fit: cover; /* Evita que la imagen se deforme */
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- DISEÑO RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .hero-section {
+                grid-template-columns: 1fr; /* Una sola columna */
+                justify-content: center;
+                text-align: center;
+                padding: 40px 20px;
+                overflow-y: auto; /* Permite scroll en pantallas pequeñas */
+            }
+            .info-panel {
+                grid-row: 1; /* El texto va primero */
+                margin: 0 auto; /* Centra el panel */
+                justify-self: center;
+            }
+            .image-gallery {
+                grid-row: 2; /* Las imágenes van después */
+                flex-direction: row; /* Imágenes en fila en tablets */
+                flex-wrap: wrap; /* Permite que se ajusten */
+                justify-content: center;
+            }
+            .gallery-image {
+                width: 200px;
+                height: 130px;
+            }
+            .info-panel h1 {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .image-gallery {
+                flex-direction: column; /* Volver a apilar en móviles */
+                align-items: center;
+            }
+            .gallery-image {
+                width: 80%; /* Ocupa más ancho */
+                max-width: 280px;
+                height: auto;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="hero-section">
+
+        <!-- Panel de información -->
+        <div class="info-panel">
+            <p class="sub-heading">
+                <span style="font-size: 10px;">◆</span> Yoga club
+            </p>
+            <h1>Improve your mind-muscle</h1>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed id elementum. Quam vel aliquam sit vulputate. Faucibus nec gravida ipsum pulvinar vel non.</p>
+            <button class="cta-button">Register a class</button>
+        </div>
+
+        <!-- Galería de imágenes -->
+        <div class="image-gallery">
+            <img src="https://images.unsplash.com/photo-1591291621164-2c63677233ab?q=80&w=1887&auto=format&fit=crop" alt="Mujer en postura de yoga al aire libre" class="gallery-image">
+            <img src="https://images.unsplash.com/photo-1597433293829-937782155733?q=80&w=1770&auto=format&fit=crop" alt="Mujer practicando yoga en una esterilla" class="gallery-image">
+            <img src="https://images.unsplash.com/photo-1599443647248-325b03575979?q=80&w=1887&auto=format&fit=crop" alt="Mujer en postura de yoga de ángulo lateral" class="gallery-image">
+        </div>
+
+    </main>
+
+</body>
+</html>

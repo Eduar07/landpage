@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore the nature - Find your inner peace</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Bokeh Background Effects */
+        .bokeh-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bokeh {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(135, 206, 250, 0.6) 0%, rgba(135, 206, 250, 0.2) 50%, transparent 100%);
+            animation: floatBokeh 8s ease-in-out infinite;
+        }
+
+        .bokeh.large {
+            width: 150px;
+            height: 150px;
+            animation-duration: 12s;
+        }
+
+        .bokeh.medium {
+            width: 100px;
+            height: 100px;
+            animation-duration: 10s;
+        }
+
+        .bokeh.small {
+            width: 60px;
+            height: 60px;
+            animation-duration: 8s;
+        }
+
+        .bokeh:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s; }
+        .bokeh:nth-child(2) { top: 20%; left: 80%; animation-delay: 2s; }
+        .bokeh:nth-child(3) { top: 60%; left: 10%; animation-delay: 4s; }
+        .bokeh:nth-child(4) { top: 80%; left: 70%; animation-delay: 1s; }
+        .bokeh:nth-child(5) { top: 40%; left: 85%; animation-delay: 3s; }
+        .bokeh:nth-child(6) { top: 70%; left: 20%; animation-delay: 5s; }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Social Media Sidebar */
+        .social-sidebar {
+            position: fixed;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 50px 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Flower Elements */
+        .flower {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .flower-stem {
+            width: 3px;
+            height: 300px;
+            background: linear-gradient(to bottom, #4a90e2, #2e5984);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .flower-bloom {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #ffa500 0%, #ff8c00 100%);
+            border-radius: 50% 0;
+            animation: bloomRotate 4s ease-in-out infinite;
+        }
+
+        .flower-bloom::before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ff7f00 0%, #ff6347 100%);
+            border-radius: 50% 0;
+            top: -10px;
+            left: -5px;
+            transform: rotate(45deg);
+        }
+
+        .flower.left {
+            bottom: 0;
+            left: 20%;
+            animation: sway 6s ease-in-out infinite;
+        }
+
+        .flower.center {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: sway 8s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        .flower.right {
+            bottom: 0;
+            right: 25%;
+            animation: sway 7s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        .content-wrapper {
+            max-width: 800px;
+            z-index: 3;
+            position: relative;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 50px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+            animation: fadeIn 2s ease-out;
+        }
+
+        .cta-button {
+            background: rgba(255, 255, 255, 0.9);
+            color: #2c5364;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 2.5s ease-out;
+        }
+
+        .cta-button:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+
+        /* Bottom Info Cards */
+        .bottom-info {
+            padding: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 3;
+        }
+
+        .info-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            max-width: 300px;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .info-card:hover {
+            opacity: 1;
+            transform: translateY(-5px);
+        }
+
+        .info-card:nth-child(1) { animation-delay: 0.5s; }
+        .info-card:nth-child(2) { animation-delay: 1s; }
+        .info-card:nth-child(3) { animation-delay: 1.5s; }
+
+        .info-line {
+            width: 4px;
+            height: 60px;
+            background: linear-gradient(to bottom, #4a90e2, #87ceeb);
+            border-radius: 2px;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .info-text {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Particles Effect */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: rgba(135, 206, 250, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFloat 15s linear infinite;
+        }
+
+        .particle:nth-child(odd) {
+            animation-duration: 20s;
+            background: rgba(255, 165, 0, 0.4);
+        }
+
+        /* Animations */
+        @keyframes floatBokeh {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px) scale(1);
+                opacity: 0.6;
+            }
+            33% {
+                transform: translateY(-30px) translateX(20px) scale(1.1);
+                opacity: 0.8;
+            }
+            66% {
+                transform: translateY(20px) translateX(-15px) scale(0.9);
+                opacity: 0.4;
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: translateX(0) rotate(0deg);
+            }
+            50% {
+                transform: translateX(15px) rotate(2deg);
+            }
+        }
+
+        @keyframes bloomRotate {
+            0%, 100% {
+                transform: translateX(-50%) rotate(0deg) scale(1);
+            }
+            50% {
+                transform: translateX(-50%) rotate(180deg) scale(1.1);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .social-sidebar {
+                left: 15px;
+                gap: 15px;
+            }
+
+            .social-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .main-content {
+                padding: 80px 20px 30px;
+            }
+
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+
+            .bottom-info {
+                flex-direction: column;
+                gap: 30px;
+                align-items: center;
+                padding: 30px 20px;
+            }
+
+            .info-card {
+                max-width: 250px;
+            }
+
+            .flower.left, .flower.right {
+                display: none;
+            }
+
+            .bokeh.large {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Bokeh Background -->
+    <div class="bokeh-container">
+        <div class="bokeh large"></div>
+        <div class="bokeh medium"></div>
+        <div class="bokeh small"></div>
+        <div class="bokeh medium"></div>
+        <div class="bokeh large"></div>
+        <div class="bokeh small"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 6s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 9s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 12s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 15s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 18s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 21s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 24s;"></div>
+
+    <div class="container">
+        <!-- Social Media Sidebar -->
+        <div class="social-sidebar">
+            <div class="social-icon">
+                <i class="fab fa-facebook-f"></i>
+            </div>
+            <div class="social-icon">
+                <i class="fab fa-twitter"></i>
+            </div>
+            <div class="social-icon">
+                <i class="fab fa-instagram"></i>
+            </div>
+            <div class="social-icon">
+                <i class="fab fa-youtube"></i>
+            </div>
+        </div>
+
+        <!-- Flower Elements -->
+        <div class="flower left">
+            <div class="flower-stem">
+                <div class="flower-bloom"></div>
+            </div>
+        </div>
+        <div class="flower center">
+            <div class="flower-stem">
+                <div class="flower-bloom"></div>
+            </div>
+        </div>
+        <div class="flower right">
+            <div class="flower-stem">
+                <div class="flower-bloom"></div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content-wrapper">
+                <h1 class="main-title">Explore the nature<br>Find your inner peace</h1>
+                <p class="subtitle">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed id elementum. Quam vel aliquam sit vulputate. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </p>
+                <button class="cta-button">Get started</button>
+            </div>
+        </div>
+
+        <!-- Bottom Info Cards -->
+        <div class="bottom-info">
+            <div class="info-card">
+                <div class="info-line"></div>
+                <div class="info-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-line"></div>
+                <div class="info-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-line"></div>
+                <div class="info-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

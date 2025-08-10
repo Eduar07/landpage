@@ -1,0 +1,113 @@
+:root {
+  --c1: #FF6B6B;
+  --c2: #FFA94D;
+  --c3: #FFD43B;
+  --c4: #69DB7C;
+  --c5: #38D9A9;
+  --c6: #4DABF7;
+  --c7: #5C7CFA;
+  --c8: #9775FA;
+  --c9: #F783AC;
+  --f: #252525a8;
+  --c10: white;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+.hero {
+ width: 1440px;
+ height: 1024px;
+ margin: auto;
+ max-width: 1440px;
+ padding-left: 64px;
+ padding-right: 64px;
+ display: flex;
+ flex-direction: column;
+}
+.hero .hero_section{
+    display: flex;
+    flex-direction: row;
+    height: 630px;
+}
+
+.hero .hero_section .card{
+  width: 655.5px;
+  height: 611px;
+  padding-top: 135px;
+  
+}
+
+.hero .hero_section .carta1{
+    width: 655.5px;
+    height: 611px;
+    padding-top: 92px;
+    padding-left: 103px;
+    position: relative;
+}
+.hero .hero_section .carta1 .absolute{
+   position: absolute;
+   top:226px;
+   left: 332px;
+}
+
+.hero .hero_section .card h3{
+   font-size: 72px;
+   margin-bottom: 20px;
+}
+.hero .hero_section .card p{
+   font-size: 25px;
+   margin-bottom: 25px;
+   width: 547px;
+}
+.hero .hero_section .card button{
+   font-size: 24px;
+  color: white;
+   width: 184px;
+   height: 66px;
+   border-radius: 20px;
+   background-color: #252525;
+}
+/* segunda hijo */
+.hero .card2{
+    
+    height: 394px;
+    display: flex;
+    flex-direction: row;
+    background-color: #252525;
+    color: white;
+    margin-top: 32px;
+    height: 299px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+    padding-left: 64px;
+    padding-right: 64px;
+    gap:118px;
+    border-radius: 19px;
+}
+
+.hero .card2 div{
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+
+}
+.bi {
+  font-size: 22px;
+  width: 24px;
+  height: 24px;
+  color: grey;
+}
+.hero .card2 div h3{
+  color: grey;
+  font-size: 23px;
+}
+.hero .card2 div p{
+ color: grey;
+  font-size: 20px;
+}
+
+

@@ -1,0 +1,74 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.hero{
+    width: 1440px;
+    height: 1457px;
+    display: flex;
+    flex-direction: column;
+    background-color: antiquewhite;
+    margin: auto;
+}
+.hero_content {
+    display: flex;
+    flex-direction: row;
+    background-color: aquamarine;
+    height: 1102px;
+    width: 100%;
+}
+
+.hero_content .card{
+    background-color: brown;   
+    width: 802px;
+    padding-left: 102px;
+}
+.hero_content .card h1{
+    font-size: 88px;
+    font-weight: bolder;
+    padding-top: 150px;
+    color: white;
+    margin-bottom: 57px;
+}
+
+.hero_content .card p{
+    color: white;
+    font-size: 24px;
+    width: 542px;
+    margin-bottom: 24px;
+}
+
+.hero_content .card1{
+    background-color: darkblue;
+  
+    
+}
+
+.hero_content .card button{
+    background-color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 64px;
+}
+
+.hero_content .card img{
+    justify-self: center;
+    width: 100%;
+}
+.hero_content .card1 .absolute{
+position: absolute;
+top: 0px;
+}
+
+.hero_content .card1 img{
+ position: relative;
+ right: 100px;
+}
+.hero_content .card1 .initial div span{
+ font-size: 32px;
+ color: white;
+ padding-top: 50px;
+ 
+}

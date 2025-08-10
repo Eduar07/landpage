@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream House Builders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ESTILOS GENERALES Y RESETEO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 45% 55%; /* Columnas asimétricas */
+            align-content: center; /* Centra el contenido verticalmente en la página */
+            gap: 40px;
+        }
+
+        /* --- COLUMNA IZQUIERDA: CONTENIDO --- */
+        .content-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .main-text h1 {
+            font-size: 44px;
+            font-weight: 700;
+            color: #2c2c2c;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .main-text p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .main-text .cta-button {
+            background-color: #2c2c2c;
+            color: #fff;
+            border: none;
+            padding: 15px 35px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-bottom: 40px; /* Espacio antes de las tarjetas */
+        }
+        
+        .main-text .cta-button:hover {
+            background-color: #555;
+        }
+
+        /* --- Tarjetas de Información --- */
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 16px;
+            background-color: #f7f7f7;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .card.highlight {
+            background-color: #d8e6ec; /* Tono azulado */
+        }
+        
+        .card.full-width {
+            grid-column: 1 / -1; /* Ocupa todo el ancho del grid */
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .card.full-width .card-image {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .card.full-width .card-text {
+            flex: 1;
+        }
+
+        /* --- COLUMNA DERECHA: IMAGEN --- */
+        .content-right {
+            position: relative; /* Contexto para el badge */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 100%;
+            max-height: 70vh;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        /* --- BADGE CIRCULAR CON SVG --- */
+        .circular-badge {
+            position: absolute;
+            top: -10px; /* Ajuste para que se solape */
+            right: 40px;
+            width: 120px;
+            height: 120px;
+        }
+        
+        .circular-badge svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible; /* Asegura que el texto no se corte */
+        }
+
+        .circular-badge .text-path {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px; /* Tamaño de la fuente en la ruta */
+            fill: #333;
+            letter-spacing: 2px;
+        }
+        
+        .circular-badge .heart-icon {
+            fill: #333;
+        }
+        
+        /* --- DISEÑO RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr; /* Una sola columna */
+                gap: 50px;
+                padding: 40px;
+            }
+            .content-right {
+                order: -1; /* Mueve la imagen arriba en móviles */
+                max-height: 400px;
+            }
+            .main-image {
+                 max-height: 100%;
+            }
+            .main-text h1 {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+             .info-cards {
+                grid-template-columns: 1fr; /* Apila todas las tarjetas */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        
+        <!-- ===== COLUMNA IZQUIERDA ===== -->
+        <div class="content-left">
+            <div class="main-text">
+                <h1>We build your dream house with our passion</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed id elementum. Quam vel aliquam sit vulputate. Faucibus nec gravida ipsum pulvinar vel.</p>
+                <button class="cta-button">Get started</button>
+            </div>
+            
+            <div class="info-cards">
+                <div class="card highlight">
+                    <h3>178K+</h3>
+                    <p>Lorem ipsum dolor amet, consectetur adipiscing elit. Faucibus in libero.</p>
+                </div>
+                <div class="card">
+                    <h3>362</h3>
+                    <p>Lorem ipsum dolor amet, consectetur adipiscing elit. Faucibus in libero.</p>
+                </div>
+                <div class="card full-width">
+                    <div class="card-text">
+                       <h3>Title</h3>
+                       <p>Lorem ipsum dolor amet, consectetur adipiscing elit. Faucibus in libero. Lorem ipsum dolor amet, consectetur adipiscing elit.</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1770&auto=format&fit=crop" alt="Modern house with a pool" class="card-image">
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== COLUMNA DERECHA ===== -->
+        <div class="content-right">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1770&auto=format&fit=crop" alt="Modern white house exterior" class="main-image">
+            
+            <!-- Badge circular con SVG -->
+            <div class="circular-badge">
+                <svg viewBox="0 0 100 100">
+                    <!-- Ruta circular invisible para el texto -->
+                    <path id="circlePath" fill="none" stroke="none" d="
+                        M 10, 50
+                        a 40,40 0 1,1 80,0
+                        a 40,40 0 1,1 -80,0
+                    " />
+                    <!-- Icono de corazón en el centro -->
+                    <path class="heart-icon" d="M50 46.3C50 46.3 52.5 40 60 40C67.5 40 70 47.5 70 50C70 60 50 70 50 70C50 70 30 60 30 50C30 47.5 32.5 40 40 40C47.5 40 50 46.3 50 46.3Z"/>
+                    
+                    <!-- Texto que sigue la ruta circular -->
+                    <text class="text-path">
+                        <textPath href="#circlePath">
+                            cons lorem ipsum • dolor sit amet •
+                        </textPath>
+                    </text>
+                </svg>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

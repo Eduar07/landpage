@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design what you love</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a56 0%, #ffad73 50%, #ff9a56 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .left-content {
+            color: white;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .logo::before {
+            content: '✦';
+            font-size: 32px;
+            color: #333;
+            animation: rotate 3s linear infinite;
+        }
+
+        .logo-text {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 400px;
+        }
+
+        .cta-button {
+            background: #e8612c;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin-bottom: 60px;
+        }
+
+        .cta-button:hover {
+            background: #d4541f;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+
+        .features {
+            display: flex;
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            flex: 1;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .feature-text {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .right-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: slideInRight 1s ease-out;
+        }
+
+        .character-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .character {
+            width: 400px;
+            height: 500px;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .background-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 450px;
+            height: 450px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            z-index: 1;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Character Styles */
+        .character-body {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 300px;
+            background: linear-gradient(45deg, #ff6b35, #ff4500);
+            border-radius: 90px 90px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 20px;
+        }
+
+        .character-head {
+            width: 160px;
+            height: 160px;
+            background: linear-gradient(45deg, #ff8c5a, #ff6b35);
+            border-radius: 50%;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .eyes {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 30px;
+        }
+
+        .eye {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+            border: 3px solid #333;
+            animation: blink 4s infinite;
+        }
+
+        .eye::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 30px;
+            height: 30px;
+            background: #000;
+            border-radius: 50%;
+        }
+
+        .goggles {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 80px;
+            border: 8px solid #ff4500;
+            border-radius: 40px;
+            background: rgba(135, 206, 250, 0.3);
+        }
+
+        .mouth {
+            position: absolute;
+            bottom: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 20px;
+            background: #333;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .arms {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .arm {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff8c5a, #ff6b35);
+            border-radius: 50%;
+            position: relative;
+            animation: wave 2s ease-in-out infinite alternate;
+        }
+
+        .arm.left {
+            animation-delay: 0s;
+        }
+
+        .arm.right {
+            animation-delay: 1s;
+        }
+
+        .hand {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff8c5a, #ff6b35);
+            border-radius: 25px 25px 10px 10px;
+        }
+
+        .legs {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+
+        .leg {
+            width: 40px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff8c5a, #ff6b35);
+            border-radius: 20px;
+        }
+
+        .foot {
+            width: 60px;
+            height: 25px;
+            background: #ffd700;
+            border-radius: 15px;
+            margin-top: 10px;
+            margin-left: -10px;
+        }
+
+        /* Animations */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes wave {
+            0% {
+                transform: rotate(-10deg) translateY(0);
+            }
+            100% {
+                transform: rotate(10deg) translateY(-10px);
+            }
+        }
+
+        @keyframes blink {
+            0%, 95% {
+                transform: scaleY(1);
+            }
+            97% {
+                transform: scaleY(0.1);
+            }
+            99% {
+                transform: scaleY(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .main-title {
+                font-size: 3rem;
+            }
+
+            .features {
+                flex-direction: column;
+            }
+
+            .character {
+                width: 300px;
+                height: 400px;
+            }
+
+            .background-circle {
+                width: 350px;
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-content">
+            <div class="logo">
+                <span class="logo-text">CREATIVE STUDIO</span>
+            </div>
+            
+            <h1 class="main-title">Design<br>what you love</h1>
+            
+            <p class="subtitle">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed id elementum. Quam vel aliquam sit vulputate consectetur adipiscing elit.
+            </p>
+            
+            <button class="cta-button">Get started</button>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="feature-title">Title</h3>
+                    <p class="feature-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="feature-title">Title</h3>
+                    <p class="feature-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="feature-title">Title</h3>
+                    <p class="feature-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="right-content">
+            <div class="background-circle"></div>
+            <div class="character-container">
+                <div class="character">
+                    <div class="character-body">
+                        <div class="character-head">
+                            <div class="goggles"></div>
+                            <div class="eyes">
+                                <div class="eye"></div>
+                                <div class="eye"></div>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="arms">
+                        <div class="arm left">
+                            <div class="hand"></div>
+                        </div>
+                        <div class="arm right">
+                            <div class="hand"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="legs">
+                        <div class="leg">
+                            <div class="foot"></div>
+                        </div>
+                        <div class="leg">
+                            <div class="foot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

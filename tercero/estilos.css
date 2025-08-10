@@ -1,0 +1,43 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+    background-color: #2F2F2F;
+}
+.hero{
+    display: grid;
+    grid-template-columns: 2fr 4fr;
+   gap: 50px;
+   margin-top: 20px;
+   padding-left: 200px;
+   padding-right: 200px;
+}
+.hero_content{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+.hero_content .primero{
+ font-size: 70px;
+ color: #FEC3C7;
+}
+.hero_content .segundo{
+ font-size: 70px;
+ color: #9AD7F3;
+}
+.hero_content .tercero{
+ font-size: 70px;
+ color: #6BDFDA;
+}
+.hero_content p{
+    color: white;
+}
+.hero_content h3{
+  color: black;
+  background-color: white;
+  max-width: 90px;
+  padding: 15px;
+  border-radius: 5px;
+}

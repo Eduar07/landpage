@@ -1,0 +1,72 @@
+:root {
+  --c1: #FF6B6B;
+  --c2: #FFA94D;
+  --c3: #FFD43B;
+  --c4: #69DB7C;
+  --c5: #38D9A9;
+  --c6: #4DABF7;
+  --c7: #5C7CFA;
+  --c8: #9775FA;
+  --c9: #F783AC;
+  --f: #252525a8;
+  --c10: white;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+/* En este codigo colocamos todo el general, padre */
+.hero{
+    width: 1440px;
+    height: 954px;
+   
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+/* en este codigo colocamos la fila 1 respetando lo que dice figma */
+.hero_content H1{
+   
+    height: 305px;
+    padding-left: 64px;
+    padding-top: 79px;
+    font-size: 88px;
+}
+
+/* esta seria la seguna fila */
+.hero .hero_article {
+    display: flex;
+    flex-direction: row;
+ 
+     padding-left: 64px;
+      padding-right: 64px;
+      gap: 56px;
+}
+
+.hero_article .cartas{
+    
+    width: 400px;
+}
+.hero .hero_article .cartas h3{
+    margin-top: 42px;
+    color: gray;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero .hero_article .cartas p{
+    margin-bottom: 16px;
+    color:black;
+    font-size: 24px;
+    font-weight:lighter;
+    margin-bottom: 16px;
+}
+.hero .hero_article .cartas img{
+    margin-bottom: 61px;
+    border-radius: 10px;
+  
+}
+

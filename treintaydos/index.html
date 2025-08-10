@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crearte - Editor de Videos Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ESTILOS GENERALES Y RESETEO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- SECCIÓN HÉROE (SUPERIOR) --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 60px; /* Espacio entre texto e imagen */
+            margin-bottom: 60px;
+        }
+
+        .hero-text {
+            flex: 1; /* Ocupa el 50% del espacio disponible */
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #2c2c2c;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .hero-text .cta-button {
+            background-color: #2c2c2c;
+            color: #fff;
+            border: none;
+            padding: 15px 35px;
+            font-size: 16px;
+            font-family: 'Space Grotesk', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero-text .cta-button:hover {
+            background-color: #555;
+        }
+
+        /* --- Contenedor de la Imagen y Superposiciones --- */
+        .hero-image-container {
+            flex: 1; /* Ocupa el otro 50% */
+            position: relative; /* Base para elementos absolutos */
+            padding: 10px;
+            border: 2px dashed #b0b0b0;
+        }
+
+        .hero-image {
+            width: 100%;
+            display: block; /* Elimina espacio extra debajo de la imagen */
+            filter: grayscale(80%) contrast(1.1); /* Efecto blanco y negro */
+        }
+
+        /* Elementos superpuestos en la imagen */
+        .overlay {
+            position: absolute;
+            pointer-events: none; /* Para que no interfieran con el cursor */
+        }
+
+        .overlay-play {
+            width: 70px;
+            height: 70px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.8;
+        }
+
+        .overlay-sparkle-1 {
+            width: 60px;
+            top: 20px;
+            left: 20px;
+            opacity: 0.9;
+        }
+
+        .overlay-swirl {
+            width: 150px;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.7;
+        }
+        
+        .overlay-cursor {
+            width: 35px;
+            bottom: -20px;
+            right: -20px;
+            pointer-events: auto; /* El cursor sí debe ser interactivo */
+        }
+
+
+        /* --- SECCIÓN DE CARACTERÍSTICAS (INFERIOR) --- */
+        .features-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+        }
+
+        .feature-card {
+            flex: 1; /* Cada tarjeta ocupa un espacio igual */
+            padding: 25px;
+            border-radius: 20px;
+            color: #2c2c2c;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Colores específicos para cada tarjeta */
+        .card-1 { background-color: #f8c5b9; }
+        .card-2 { background-color: #f7e8a1; }
+        .card-3 { background-color: #cce2e2; }
+        .card-4 { background-color: #a7a5e4; }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start; /* Alinea los items al inicio */
+            margin-bottom: 20px;
+        }
+
+        .card-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1;
+        }
+
+        .social-icon {
+            width: 32px;
+            height: 32px;
+        }
+        
+        .feature-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 15px;
+            flex-grow: 1; /* Asegura que el párrafo ocupe el espacio restante */
+        }
+
+        /* --- DISEÑO RESPONSIVE (PARA MÓVILES) --- */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column; /* Apila el texto sobre la imagen */
+                text-align: center;
+            }
+
+            .features-grid {
+                flex-direction: column; /* Apila las tarjetas */
+            }
+        }
+        
+        @media (max-width: 576px) {
+             .hero-text h1 {
+                font-size: 40px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="container">
+
+        <!-- ===== SECCIÓN HÉROE ===== -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Crearte your online videos</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed id elementum. Quam vel aliquam sit vulputate.</p>
+                <button class="cta-button">Get started</button>
+            </div>
+
+         
+        </section>
+
+        <!-- ===== SECCIÓN DE CARACTERÍSTICAS ===== -->
+        <section class="features">
+            <div class="features-grid">
+
+                <!-- Tarjeta 01 -->
+                <div class="feature-card card-1">
+                    <div class="card-header">
+                        <span class="card-number">01</span>
+                        <img src="https://www.svgrepo.com/show/475730/youtube-color.svg" alt="YouTube Icon" class="social-icon">
+                    </div>
+                    <h3>Title</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+
+                <!-- Tarjeta 02 -->
+                <div class="feature-card card-2">
+                    <div class="card-header">
+                        <span class="card-number">02</span>
+                        <img src="https://www.svgrepo.com/show/475661/tiktok-color.svg" alt="TikTok Icon" class="social-icon">
+                    </div>
+                    <h3>Title</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+
+                <!-- Tarjeta 03 -->
+                <div class="feature-card card-3">
+                    <div class="card-header">
+                        <span class="card-number">03</span>
+                        <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" alt="Facebook Icon" class="social-icon">
+                    </div>
+                    <h3>Title</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+
+                <!-- Tarjeta 04 -->
+                <div class="feature-card card-4">
+                     <div class="card-header">
+                        <span class="card-number">04</span>
+                        <img src="https://www.svgrepo.com/show/475658/instagram-color.svg" alt="Instagram Icon" class="social-icon">
+                    </div>
+                    <h3>Title</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

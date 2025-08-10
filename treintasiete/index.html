@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boba Vibe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Fredoka+One&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ESTILOS GENERALES Y RESETEO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F3E9E4; /* Color de fondo principal */
+            color: #4A3F35; /* Color de texto principal (marrón oscuro) */
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- SECCIÓN HÉROE (SUPERIOR) --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .boba-icon {
+            width: 80px;
+            opacity: 0.6;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h1 {
+            font-family: 'Fredoka One', cursive; /* Fuente audaz y redondeada */
+            font-size: 82px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #4A3F35;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #6D635B; /* Tono más suave para el párrafo */
+            margin-bottom: 30px;
+            max-width: 400px;
+        }
+        
+        .hero-text .cta-button {
+            background-color: #4A3F35;
+            color: #FDF8F3;
+            border: none;
+            padding: 15px 35px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .hero-text .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Contenedor de la imagen a la derecha */
+        .hero-image-container {
+            flex: 1;
+            position: relative; /* Base para el blob y la imagen */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 450px;
+        }
+        
+        /* El "blob" orgánico de fondo */
+        .background-blob {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #D5B49F; /* Tono marrón claro */
+            /* Este es el truco para formas orgánicas con border-radius */
+            border-radius: 45% 55% 60% 40% / 65% 50% 50% 35%;
+            transition: border-radius 0.5s ease;
+        }
+        .hero-image-container:hover .background-blob {
+            border-radius: 65% 35% 50% 50% / 45% 55% 45% 55%;
+        }
+        
+        .image-wrapper {
+            position: relative; /* Base para el icono de la hoja */
+            z-index: 2; /* Para que esté por encima del blob */
+        }
+
+        .main-drink-image {
+            width: 100%;
+            max-width: 320px;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15));
+        }
+
+        .leaf-overlay {
+            position: absolute;
+            width: 80px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.9;
+            z-index: 3;
+            pointer-events: none; /* Para que no interfiera */
+        }
+        
+
+        /* --- SECCIÓN DE CARACTERÍSTICAS (INFERIOR) --- */
+        .features {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        
+        .feature-card {
+            flex: 1;
+            background-color: #FDF8F3; /* Blanco roto */
+            border-radius: 100px; /* Forma de píldora */
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%; /* Imagen circular */
+            object-fit: cover;
+        }
+        
+        .card-text h3 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #4A3F35;
+        }
+        .card-text p {
+            font-size: 14px;
+            color: #6D635B;
+        }
+
+        /* --- DISEÑO RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text p {
+                margin: 0 auto 30px auto;
+            }
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+            .feature-card {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        
+        <!-- ===== SECCIÓN HÉROE ===== -->
+        <section class="hero">
+            <div class="hero-text">
+                <img src="https://www.svgrepo.com/show/493892/bubble-tea.svg" alt="Boba Tea Icon" class="boba-icon">
+                <h1>Boba vibe</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Faucibus in libero risus semper.</p>
+                <button class="cta-button">Browse menu</button>
+            </div>
+            
+            <div class="hero-image-container">
+                <div class="background-blob"></div>
+                <div class="image-wrapper">
+                    <!-- Usamos una imagen con fondo transparente para que se integre mejor -->
+                    <img src="https://i.ibb.co/L5w2943/boba-drink-transparent.png" alt="Vaso de té boba con hielo" class="main-drink-image">
+                    <img src="https://www.svgrepo.com/show/493209/leaves-and-sparkles.svg" alt="Leaf icon" class="leaf-overlay">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECCIÓN DE CARACTERÍSTICAS ===== -->
+        <section class="features">
+            <div class="feature-card">
+                <img src="https://images.unsplash.com/photo-1558160074-2701e84343db?q=80&w=1587&auto=format&fit=crop" alt="Bebidas de café" class="card-image">
+                <div class="card-text">
+                    <h3>56</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <img src="https://images.unsplash.com/photo-1625650503002-3c1a2e5883de?q=80&w=1587&auto=format&fit=crop" alt="Persona sirviendo boba" class="card-image">
+                <div class="card-text">
+                    <h3>88</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <img src="https://images.unsplash.com/photo-1610312278453-9e4533a0224a?q=80&w=1587&auto=format&fit=crop" alt="Bebida con crema" class="card-image">
+                <div class="card-text">
+                    <h3>23</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+</body>
+</html>

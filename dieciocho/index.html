@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive Your Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 30%, #4a90a4 70%, #2c5f2d 100%);
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            position: relative;
+        }
+
+        .left-section {
+            flex: 1;
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dots-pattern {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            width: 150px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 2px, transparent 2px);
+            background-size: 15px 15px;
+            opacity: 0.7;
+        }
+
+        .lamp-container {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        .lamp-cord {
+            width: 2px;
+            height: 120px;
+            background: #2c5f2d;
+            margin: 0 auto;
+            border-radius: 1px;
+        }
+
+        .lamp-shade {
+            width: 180px;
+            height: 80px;
+            background: linear-gradient(to bottom, #4a90a4 0%, #2c5f2d 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            margin-top: -5px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .lamp-shade::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 8px;
+            background: #1a3a1a;
+            border-radius: 50px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .content-wrapper {
+            margin-top: 200px;
+        }
+
+        .description {
+            color: white;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 280px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .cta-button {
+            background: white;
+            color: #333;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            width: fit-content;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+            background: #f8f8f8;
+        }
+
+        .right-section {
+            flex: 1;
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+        }
+
+        .main-title {
+            font-size: 3.2rem;
+            font-weight: bold;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 60px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .feature-item {
+            position: relative;
+        }
+
+        .feature-number {
+            font-size: 3rem;
+            font-weight: 300;
+            color: rgba(255,255,255,0.3);
+            margin-bottom: 15px;
+            font-family: 'Georgia', serif;
+        }
+
+        .feature-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Formas decorativas de fondo */
+        .bg-shape {
+            position: absolute;
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.2);
+            top: 20%;
+            right: 10%;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.15);
+            bottom: 30%;
+            right: 20%;
+            animation: float 12s ease-in-out infinite reverse;
+        }
+
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.1);
+            top: 60%;
+            right: 5%;
+            animation: float 8s ease-in-out infinite;
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) scale(1); 
+                opacity: 0.1;
+            }
+            50% { 
+                transform: translateY(-20px) scale(1.05); 
+                opacity: 0.15;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+            
+            .left-section,
+            .right-section {
+                flex: none;
+                height: auto;
+                min-height: 50vh;
+            }
+            
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .lamp-container {
+                position: relative;
+                top: 0;
+                transform: none;
+                margin-bottom: 40px;
+            }
+            
+            .content-wrapper {
+                margin-top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .left-section,
+            .right-section {
+                padding: 40px 30px;
+            }
+            
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .lamp-shade {
+                width: 140px;
+                height: 60px;
+            }
+            
+            .lamp-cord {
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">
+            <!-- Patrón de puntos decorativo -->
+            <div class="dots-pattern"></div>
+            
+            <!-- Lámpara colgante -->
+            <div class="lamp-container">
+                <div class="lamp-cord"></div>
+                <div class="lamp-shade"></div>
+            </div>
+            
+            <div class="content-wrapper">
+                <p class="description">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed id elementum. Quam vel aliquam sit vulputate. Faucibus nec gravida ipsum pulvinar vel.
+                </p>
+                <button class="cta-button">Get started</button>
+            </div>
+        </div>
+
+        <div class="right-section">
+            <h1 class="main-title">
+                Drive your design<br>
+                to a new age
+            </h1>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-number">01</div>
+                    <p class="feature-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed id.
+                    </p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-number">02</div>
+                    <p class="feature-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed id.
+                    </p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-number">03</div>
+                    <p class="feature-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed id.
+                    </p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-number">04</div>
+                    <p class="feature-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed id.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formas decorativas de fondo -->
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+        <div class="bg-shape shape-3"></div>
+    </div>
+</body>
+</html>

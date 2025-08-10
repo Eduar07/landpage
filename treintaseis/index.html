@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel & Discover</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ESTILOS GENERALES Y RESETEO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1300px;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 3fr 4fr 2fr; /* Layout principal de 3 columnas */
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* --- COLUMNA IZQUIERDA --- */
+        .content-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            position: relative;
+        }
+        
+        .main-text .subheading {
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .main-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #2c2c2c;
+        }
+        
+        .main-text p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        .main-text .cta-button {
+            background-color: #2c2c2c;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .main-text .cta-button:hover {
+            background-color: #555;
+        }
+
+        /* Icono de estrella */
+        .star-icon {
+            position: absolute;
+            width: 60px;
+            top: 60px;
+            right: -30px; /* Posicionarlo entre columnas */
+            z-index: 10;
+        }
+
+        .stats-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+        
+        .stat-card {
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            box-shadow: 0 4px 0 #333; /* Sombra dura */
+            font-size: 12px;
+        }
+        .stat-card strong {
+            font-size: 18px;
+            font-weight: 700;
+            margin-right: 5px;
+        }
+        .stat-card-blue { background-color: #dbeffb; }
+        .stat-card-orange { background-color: #fce8c5; }
+        .stat-card-pink { background-color: #f9dcdf; }
+
+
+        /* --- COLUMNA CENTRAL --- */
+        .content-middle {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+        
+        .image-frame {
+            background-color: white;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-top-left-radius: 150px;
+            border-top-right-radius: 150px;
+            height: 80vh;
+            width: 100%;
+            display: flex;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-top-left-radius: 140px;
+            border-top-right-radius: 140px;
+        }
+        
+        .popup-card {
+            position: absolute;
+            background: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 220px;
+        }
+        .popup-card img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .popup-card p {
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .popup-1 { top: 40%; left: -50px; }
+        .popup-2 { top: 20%; right: -30px; }
+        
+
+        /* --- COLUMNA DERECHA --- */
+        .content-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+            height: 100%;
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+        .gallery-image:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        /* --- DISEÑO RESPONSIVE --- */
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr 1fr; /* 2 columnas en tablets */
+            }
+            .content-right {
+                grid-column: 1 / -1; /* Ocupa todo el ancho */
+                flex-direction: row;
+                margin-top: 30px;
+            }
+            .gallery-image { height: 150px; }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr; /* 1 columna en móviles */
+                padding: 20px;
+            }
+            .content-left, .content-middle, .content-right {
+                grid-column: auto;
+            }
+            .content-right { flex-direction: column; }
+            .image-frame { height: 60vh; }
+            .popup-1 { left: 10px; top: auto; bottom: 10%; }
+            .popup-2 { right: 10px; }
+            .star-icon { display: none; }
+            .main-text h1 { font-size: 36px; }
+            .stats-container { flex-direction: column; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        
+        <!-- ===== COLUMNA IZQUIERDA ===== -->
+        <div class="content-left">
+            <div class="main-text">
+                <p class="subheading">&#9670; Travel . Discover</p>
+                <h1>Find your perfect place to experience the city</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed id elementum. Quam vel aliquam sit vulputate.</p>
+                <button class="cta-button">Explore</button>
+            </div>
+
+            <!-- Icono de estrella (SVG) -->
+            <svg class="star-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 0 L61.2 38.8 L100 50 L61.2 61.2 L50 100 L38.8 61.2 L0 50 L38.8 38.8 Z" fill="#2c2c2c"/>
+            </svg>
+
+            <div class="stats-container">
+                <div class="stat-card stat-card-blue">
+                    <strong>351K</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+                <div class="stat-card stat-card-orange">
+                    <strong>99%</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+                <div class="stat-card stat-card-pink">
+                    <strong>4.89</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== COLUMNA CENTRAL ===== -->
+        <div class="content-middle">
+            <div class="image-frame">
+                <img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=1770&auto=format&fit=crop" alt="Pagoda japonesa con cerezos en flor" class="main-image">
+            </div>
+            
+            <!-- Popups superpuestos -->
+            <div class="popup-card popup-1">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1587&auto=format&fit=crop" alt="Avatar de usuario">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            </div>
+            <div class="popup-card popup-2">
+                <img src="https://images.unsplash.com/photo-1614283233556-f35b0c801ef1?q=80&w=1587&auto=format&fit=crop" alt="Avatar de usuario">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            </div>
+        </div>
+
+        <!-- ===== COLUMNA DERECHA ===== -->
+        <div class="content-right">
+            <img src="https://images.unsplash.com/photo-1529180184521-1336a536f906?q=80&w=1587&auto=format&fit=crop" alt="Vista a través de un arco de piedra" class="gallery-image">
+            <img src="https://images.unsplash.com/photo-1585144860134-4767c3311822?q=80&w=1587&auto=format&fit=crop" alt="Techo de cristal de un edificio" class="gallery-image">
+            <img src="https://images.unsplash.com/photo-1563428987158-b17b6400521e?q=80&w=1587&auto=format&fit=crop" alt="Interior de una catedral gótica" class="gallery-image">
+        </div>
+
+    </main>
+
+</body>
+</html>

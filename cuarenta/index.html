@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listen to Yourself</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ESTILOS GENERALES Y RESETEO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* --- COLUMNA IZQUIERDA --- */
+        .content-left {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .main-text h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #4a3a3a;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        
+        .main-text p {
+            font-size: 16px;
+            color: #6c5f5b;
+            margin-bottom: 30px;
+            max-width: 400px;
+        }
+        
+        .main-text .cta-button {
+            background-color: #fde488;
+            color: #4a3a3a;
+            border: none;
+            padding: 15px 35px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+        .main-text .cta-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .stats-bar {
+            background-color: #4a3a3a;
+            color: #f5f5f5;
+            padding: 25px;
+            border-radius: 24px;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-item .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-item .stat-desc {
+            font-size: 14px;
+            color: #d1c8c4;
+        }
+
+        /* --- COLUMNA DERECHA (EL COLLAGE) --- */
+        .content-right {
+            position: relative; /* Base para todos los elementos absolutos */
+            height: 500px; /* Altura fija para el contenedor del collage */
+        }
+        
+        .collage-element {
+            position: absolute;
+        }
+        
+        .bg-shape-dark {
+            width: 350px;
+            height: 450px;
+            background-color: #4a3a3a;
+            border-radius: 20px;
+            top: 50px;
+            right: 0;
+            transform: rotate(15deg);
+            z-index: 2;
+        }
+        
+        .bg-shape-yellow {
+            width: 350px;
+            height: 450px;
+            background-color: #fde488;
+            border-radius: 20px;
+            top: 20px;
+            right: 50px;
+            transform: rotate(-5deg);
+            z-index: 1;
+        }
+        
+        .phone-image {
+            width: 250px;
+            z-index: 4;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-10deg);
+            filter: drop-shadow(0 15px 20px rgba(0,0,0,0.25));
+        }
+
+        /* SVG Shapes */
+        .heart-shape {
+            width: 200px;
+            top: 150px;
+            left: 120px;
+            z-index: 3;
+            transform: rotate(-15deg);
+        }
+        .heart-shape path { fill: #4a3a3a; opacity: 0.8; }
+        
+        .sparkle { z-index: 5; }
+        .sparkle-1 { top: 0; left: 100px; width: 80px; }
+        .sparkle-1 path { fill: #4a3a3a; }
+        
+        .sparkle-2 { top: 50px; right: 10px; width: 60px; }
+        .sparkle-2 path { fill: #fff1c1; }
+        
+        .sparkle-3 { top: 150px; right: 0; width: 50px; transform: rotate(15deg); }
+        .sparkle-3 path { fill: #999; }
+        
+        .sparkle-4 { bottom: 0; right: 50px; width: 70px; }
+        .sparkle-4 path { fill: #fde488; }
+
+
+        /* --- DISEÑO RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .content-left {
+                order: 2;
+                text-align: center;
+                align-items: center;
+            }
+            .content-right {
+                order: 1;
+                margin-bottom: 40px;
+            }
+        }
+        
+         @media (max-width: 576px) {
+            .stats-bar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .main-text h1 {
+                font-size: 38px;
+            }
+            .content-right {
+                height: 400px;
+            }
+            .phone-image {
+                width: 200px;
+            }
+         }
+
+    </style>
+</head>
+<body>
+    <main class="container">
+        
+        <!-- ===== COLUMNA IZQUIERDA ===== -->
+        <div class="content-left">
+            <div class="main-text">
+                <h1>Listen to yourself<br>Follow your heart</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Faucibus in libero risus semper habitant arcu eget. Et integer facilisi eget.</p>
+                <a href="#" class="cta-button">Download the App</a>
+            </div>
+            
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-number">4.9</div>
+                    <div class="stat-desc">Lorem ipsum<br>dolor amet</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">876K</div>
+                    <div class="stat-desc">Lorem ipsum<br>dolor amet</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">No.1</div>
+                    <div class="stat-desc">Lorem ipsum<br>dolor amet</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== COLUMNA DERECHA ===== -->
+        <div class="content-right">
+            <!-- Capas del fondo -->
+            <div class="collage-element bg-shape-dark"></div>
+            <div class="collage-element bg-shape-yellow"></div>
+            
+            <!-- SVG del corazón -->
+            <svg class="collage-element heart-shape" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            
+            <!-- Imagen del teléfono -->
+            <img src="https://i.ibb.co/6803Nf8/phone-music-app-mockup.png" alt="Phone showing a music app" class="collage-element phone-image">
+            
+            <!-- SVGs de los destellos -->
+            <svg class="collage-element sparkle sparkle-1" viewBox="0 0 100 100"><path d="M50 0L61.2 38.8L100 50L61.2 61.2L50 100L38.8 61.2L0 50L38.8 38.8Z"/></svg>
+            <svg class="collage-element sparkle sparkle-2" viewBox="0 0 100 100"><path d="M50 0L61.2 38.8L100 50L61.2 61.2L50 100L38.8 61.2L0 50L38.8 38.8Z"/></svg>
+            <svg class="collage-element sparkle sparkle-3" viewBox="0 0 100 100"><path d="M50 0L61.2 38.8L100 50L61.2 61.2L50 100L38.8 61.2L0 50L38.8 38.8Z"/></svg>
+            <svg class="collage-element sparkle sparkle-4" viewBox="0 0 24 24"><path d="M12 2l2.35 7.18h7.55l-6.1 4.44 2.35 7.18-6.1-4.44-6.1 4.44 2.35-7.18-6.1-4.44h7.55z"/></svg>
+        </div>
+    </main>
+</body>
+</html>

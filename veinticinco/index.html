@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Beyond and Create Your Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --dark-bg: #0d0d1b;
+            --main-text-color: #ffffff;
+            --button-bg: #ffffff;
+            --button-text-color: #2b2b2b;
+            --card-bg: #2b2b2b;
+            --card-border: #444444;
+            --star-color: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--main-text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            padding: 2rem;
+        }
+
+        /* --- Sección Superior (Hero) --- */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            min-height: 60vh;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 10;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-content h1 .highlight {
+            color: transparent;
+            background: linear-gradient(to right, #ffd700, #ffec8b);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-weight: 400;
+            margin-bottom: 2rem;
+            max-width: 450px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--button-bg);
+            color: var(--button-text-color);
+            text-decoration: none;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        .sun-graphic {
+            position: absolute;
+            top: -2rem;
+            left: -2rem;
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            z-index: 1;
+        }
+
+        .hero-graphic {
+            position: relative;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+            min-height: 500px;
+        }
+
+        .hero-graphic img {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .stat {
+            position: absolute;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .stat-1 {
+            top: 2rem;
+            right: 2rem;
+            color: white;
+        }
+
+        .stat-2 {
+            bottom: 4rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+        }
+
+        .stat span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: #cccccc;
+        }
+
+        /* --- Sección Inferior (Tarjetas) --- */
+        .cards-section {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 2rem;
+            border-radius: 12px;
+            flex: 1 1 250px;
+            max-width: 300px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card-icon {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--star-color);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #cccccc;
+        }
+
+        /* --- Media Queries para Responsividad --- */
+        @media (max-width: 992px) {
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 2;
+                max-width: 100%;
+            }
+
+            .hero-graphic {
+                order: 1;
+                min-height: 350px;
+            }
+
+            .sun-graphic {
+                left: 50%;
+                top: 0;
+                transform: translateX(-50%);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .cards-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <section class="hero-section">
+            <div class="hero-content">
+                <img src="/novena/imagenesnovena/Image.svg" alt="Círculo amarillo que simula un sol" class="sun-graphic">
+                <h1><span class="highlight">Go beyond</span> and create your space</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed idt.</p>
+                <a href="#" class="cta-button">Get started</a>
+            </div>
+            <div class="hero-graphic">
+                <img src="/octavo/imagenesoctavo/hero Image.svg" alt="Gráfico espacial con planetas y formas abstractas" class="space-graphic">
+                <div class="stat stat-1">
+                    256B+
+                    <br>
+                    <span>Lorem ipsum dolor sit</span>
+                </div>
+                <div class="stat stat-2">
+                    986K+
+                    <br>
+                    <span>Lorem ipsum dolor sit</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="cards-section">
+            <div class="card">
+                <i class="fa-solid fa-star card-icon"></i>
+                <h3>Title</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed id elementum.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-star card-icon"></i>
+                <h3>Title</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed id elementum.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-star card-icon"></i>
+                <h3>Title</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed id elementum.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-star card-icon"></i>
+                <h3>Title</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed id elementum.</p>
+            </div>
+        </section>
+        
+    </div>
+
+</body>
+</html>

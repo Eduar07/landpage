@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bring Green to Your Home</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #f1f3f4 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 100px;
+            min-height: 80vh;
+        }
+
+        .left-content {
+            animation: slideInLeft 1s ease-out;
+            position: relative;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .green-text {
+            color: #52a845;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 50px;
+            color: #666;
+            max-width: 400px;
+        }
+
+        /* Statistics */
+        .stats-container {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.3;
+        }
+
+        .cta-button {
+            background: #52a845;
+            color: white;
+            padding: 18px 35px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(82, 168, 69, 0.3);
+        }
+
+        .cta-button:hover {
+            background: #459a38;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(82, 168, 69, 0.4);
+        }
+
+        /* Right Content - Plants Display */
+        .right-content {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: slideInRight 1s ease-out;
+        }
+
+        .plants-display {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+        }
+
+        /* Heart Badge */
+        .heart-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            z-index: 10;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .heart-badge::before {
+            content: '♥';
+            font-size: 24px;
+            color: #52a845;
+        }
+
+        .heart-badge::after {
+            content: 'LOVE YOUR PLANTS MORE';
+            position: absolute;
+            font-size: 8px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 120px;
+            text-align: center;
+            top: -10px;
+            white-space: nowrap;
+            animation: rotate 20s linear infinite;
+        }
+
+        /* Plant Containers */
+        .plant-group {
+            position: absolute;
+            bottom: 0;
+        }
+
+        .plant-container {
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .plant-container:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Individual Plants */
+        .plant-pot {
+            width: 80px;
+            height: 60px;
+            background: linear-gradient(135deg, #d2691e 0%, #cd853f 100%);
+            border-radius: 0 0 40px 40px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .plant-pot::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -3px;
+            width: 86px;
+            height: 20px;
+            background: linear-gradient(135deg, #daa520 0%, #d2691e 100%);
+            border-radius: 50px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .plant-leaves {
+            position: absolute;
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Wooden Blocks */
+        .wooden-block {
+            background: linear-gradient(135deg, #deb887 0%, #d2b48c 100%);
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: absolute;
+        }
+
+        .wooden-block.large {
+            width: 100px;
+            height: 80px;
+            bottom: 0;
+            left: 150px;
+        }
+
+        .wooden-block.medium {
+            width: 60px;
+            height: 50px;
+            bottom: 0;
+            left: 120px;
+        }
+
+        .wooden-block.small {
+            width: 40px;
+            height: 30px;
+            bottom: 0;
+            left: 250px;
+        }
+
+        /* Plant Positioning */
+        .plant-1 {
+            left: 0;
+            bottom: 0;
+        }
+
+        .plant-2 {
+            left: 130px;
+            bottom: 80px;
+        }
+
+        .plant-3 {
+            right: 50px;
+            bottom: 0;
+        }
+
+        /* Leaf Styles */
+        .leaves-bushy {
+            width: 100px;
+            height: 80px;
+            background: radial-gradient(ellipse, #228b22 30%, #32cd32 70%);
+            border-radius: 50% 30% 70% 40%;
+            animation: leafSway 4s ease-in-out infinite;
+        }
+
+        .leaves-bushy::before,
+        .leaves-bushy::after {
+            content: '';
+            position: absolute;
+            background: radial-gradient(ellipse, #228b22 20%, #32cd32 80%);
+            border-radius: 50% 70% 30% 60%;
+        }
+
+        .leaves-bushy::before {
+            width: 60px;
+            height: 70px;
+            top: -20px;
+            left: -15px;
+            animation: leafSway 3s ease-in-out infinite reverse;
+        }
+
+        .leaves-bushy::after {
+            width: 70px;
+            height: 60px;
+            top: -10px;
+            right: -20px;
+            animation: leafSway 5s ease-in-out infinite;
+        }
+
+        .leaves-snake {
+            width: 60px;
+            height: 120px;
+        }
+
+        .snake-leaf {
+            width: 50px;
+            height: 100px;
+            background: linear-gradient(45deg, #228b22 0%, #90ee90 50%, #228b22 100%);
+            background-image: 
+                linear-gradient(90deg, #006400 0%, transparent 30%, transparent 70%, #006400 100%),
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(144, 238, 144, 0.3) 10px, rgba(144, 238, 144, 0.3) 20px);
+            border-radius: 25px 25px 5px 5px;
+            margin: 0 5px;
+            display: inline-block;
+            animation: snakeGrow 6s ease-in-out infinite;
+        }
+
+        .snake-leaf:nth-child(2) {
+            animation-delay: 1s;
+            height: 110px;
+        }
+
+        .snake-leaf:nth-child(3) {
+            animation-delay: 2s;
+            height: 95px;
+        }
+
+        /* Bottom Section - Plant Cards */
+        .bottom-section {
+            animation: slideInUp 1s ease-out 0.5s both;
+        }
+
+        .plants-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .plant-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .plant-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .plant-card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #52a845 0%, #66bb6a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 20px;
+        }
+
+        .plant-card-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        /* Decorative Elements */
+        .floating-leaf {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(82, 168, 69, 0.3);
+            animation: floatLeaf 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .floating-leaf.one {
+            top: 10%;
+            right: 20%;
+            animation-delay: 0s;
+        }
+
+        .floating-leaf.two {
+            bottom: 30%;
+            left: 10%;
+            animation-delay: 3s;
+        }
+
+        .floating-leaf.three {
+            top: 60%;
+            right: 5%;
+            animation-delay: 6s;
+        }
+
+        /* Animations */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes leafSway {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        @keyframes snakeGrow {
+            0%, 100% {
+                transform: scaleY(1);
+            }
+            50% {
+                transform: scaleY(1.1);
+            }
+        }
+
+        @keyframes floatLeaf {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+                opacity: 0.6;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .stats-container {
+                justify-content: center;
+                gap: 30px;
+            }
+
+            .plants-display {
+                height: 300px;
+            }
+
+            .plants-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .plant-2 {
+                left: 100px;
+                bottom: 60px;
+            }
+
+            .floating-leaf {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 15px;
+            }
+
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .stats-container {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+
+            .plants-display {
+                height: 250px;
+            }
+
+            .heart-badge {
+                width: 60px;
+                height: 60px;
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative floating leaves -->
+    <div class="floating-leaf one">🌿</div>
+    <div class="floating-leaf two">🍃</div>
+    <div class="floating-leaf three">🌱</div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="left-content">
+                <h1 class="main-title">
+                    Bring <span class="green-text">GREEN</span> to<br>
+                    your home and<br>
+                    make you feel <span class="green-text">BETTER</span>
+                </h1>
+                
+                <p class="subtitle">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus imperdiet sed id elementum. Quam vel aliquam sit.
+                </p>
+                
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-number">124K+</div>
+                        <div class="stat-label">Lorem ipsum<br>consectetur</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">126</div>
+                        <div class="stat-label">Lorem ipsum<br>consectetur</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">78K</div>
+                        <div class="stat-label">Lorem ipsum<br>consectetur</div>
+                    </div>
+                </div>
+                
+                <button class="cta-button">Find your plant</button>
+            </div>
+
+            <div class="right-content">
+                <div class="plants-display">
+                    <!-- Heart Badge -->
+                    <div class="heart-badge"></div>
+                    
+                    <!-- Wooden Blocks -->
+                    <div class="wooden-block large"></div>
+                    <div class="wooden-block medium"></div>
+                    <div class="wooden-block small"></div>
+                    
+                    <!-- Plant 1 - Bushy Plant -->
+                    <div class="plant-container plant-1">
+                        <div class="plant-pot"></div>
+                        <div class="plant-leaves">
+                            <div class="leaves-bushy"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Plant 2 - On wooden block -->
+                    <div class="plant-container plant-2">
+                        <div class="plant-pot"></div>
+                        <div class="plant-leaves">
+                            <div class="leaves-bushy"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Plant 3 - Snake Plant -->
+                    <div class="plant-container plant-3">
+                        <div class="plant-pot"></div>
+                        <div class="plant-leaves">
+                            <div class="leaves-snake">
+                                <div class="snake-leaf"></div>
+                                <div class="snake-leaf"></div>
+                                <div class="snake-leaf"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Section -->
+        <section class="bottom-section">
+            <div class="plants-grid">
+                <div class="plant-card">
+                    <div class="plant-card-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <p class="plant-card-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Faucibus in libero risus
+                    </p>
+                </div>
+                
+                <div class="plant-card">
+                    <div class="plant-card-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <p class="plant-card-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Faucibus in libero risus
+                    </p>
+                </div>
+                
+                <div class="plant-card">
+                    <div class="plant-card-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <p class="plant-card-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Faucibus in libero risus
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

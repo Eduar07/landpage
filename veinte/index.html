@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let Yourself Shine Through</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f4d03f 0%, #f39c12 50%, #e67e22 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .left-section {
+            flex: 1;
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 80px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .logo::before {
+            content: '♥';
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .logo-text-top {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.5rem;
+            color: #333;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo-text-bottom {
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.5rem;
+            color: #333;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #333;
+            line-height: 1.1;
+            margin-bottom: 40px;
+            max-width: 450px;
+            font-family: 'Georgia', serif;
+        }
+
+        .description {
+            font-size: 1rem;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 50px;
+            max-width: 400px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .cta-button {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            width: fit-content;
+            font-family: 'Courier New', monospace;
+        }
+
+        .cta-button:hover {
+            background: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+
+        .right-section {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600"><defs><radialGradient id="skin" cx="50%" cy="30%"><stop offset="0%" style="stop-color:%23d4a574;stop-opacity:1" /><stop offset="100%" style="stop-color:%23b8885a;stop-opacity:1" /></radialGradient></defs><rect width="500" height="600" fill="%23f4d03f"/><ellipse cx="250" cy="200" rx="120" ry="140" fill="url(%23skin)"/><circle cx="220" cy="180" r="8" fill="%23333"/><circle cx="280" cy="180" r="8" fill="%23333"/><path d="M230,210 Q250,225 270,210" stroke="%23333" stroke-width="3" fill="none"/><rect x="200" y="240" width="100" height="4" rx="2" fill="white"/><g transform="translate(150,80)"><circle cx="30" cy="30" r="25" fill="%23e74c3c"/><circle cx="80" cy="20" r="20" fill="%23c0392b"/><circle cx="120" cy="35" r="22" fill="%23e74c3c"/><circle cx="60" cy="60" r="18" fill="%23a93226"/><circle cx="100" cy="55" r="24" fill="%23e74c3c"/><path d="M20,50 Q40,30 60,50 Q80,30 100,50 Q120,30 140,50" stroke="%2327ae60" stroke-width="8" fill="none"/><ellipse cx="40" cy="65" rx="15" ry="8" fill="%2327ae60"/><ellipse cx="80" cy="70" rx="12" ry="6" fill="%2327ae60"/><ellipse cx="110" cy="68" rx="18" ry="10" fill="%2327ae60"/></g></svg>') center/cover no-repeat;
+            border-radius: 0;
+            position: relative;
+        }
+
+        .curved-text {
+            position: absolute;
+            bottom: 80px;
+            right: 60px;
+            width: 200px;
+            height: 200px;
+        }
+
+        .curved-text-path {
+            font-size: 0.9rem;
+            font-weight: 500;
+            fill: #333;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Elementos decorativos flotantes */
+        .floating-flower {
+            position: absolute;
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .flower-1 {
+            top: 10%;
+            left: 10%;
+            font-size: 2rem;
+            animation-delay: 0s;
+        }
+
+        .flower-2 {
+            top: 70%;
+            left: 20%;
+            font-size: 1.5rem;
+            animation-delay: -3s;
+        }
+
+        .flower-3 {
+            top: 30%;
+            left: 5%;
+            font-size: 1.8rem;
+            animation-delay: -6s;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg); 
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translateY(-15px) rotate(10deg); 
+                opacity: 0.5;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+            
+            .left-section,
+            .right-section {
+                flex: none;
+            }
+            
+            .right-section {
+                height: 60vh;
+            }
+            
+            .main-title {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .left-section {
+                padding: 40px 30px;
+            }
+            
+            .right-section {
+                height: 50vh;
+            }
+            
+            .main-title {
+                font-size: 2.2rem;
+            }
+            
+            .curved-text {
+                bottom: 20px;
+                right: 20px;
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">
+            <div class="logo">
+                <div class="logo-text-top">LOVE TO HELP</div>
+                <div class="logo-text-bottom">THE WORLD</div>
+            </div>
+            
+            <h1 class="main-title">
+                Let yourself<br>
+                shine through
+            </h1>
+            
+            <p class="description">
+                Lorem ipsum dolor sit amet,<br>
+                consectetur adipiscing elit.<br>
+                Faucibus in libero risus semper<br>
+                habitant arcu eget. Et integer.
+            </p>
+            
+            <button class="cta-button">Get started</button>
+            
+            <!-- Flores decorativas flotantes -->
+            <div class="floating-flower flower-1">🌸</div>
+            <div class="floating-flower flower-2">🌺</div>
+            <div class="floating-flower flower-3">🌻</div>
+        </div>
+
+        <div class="right-section">
+            <div class="hero-image"></div>
+            
+            <!-- Texto curvo -->
+            <div class="curved-text">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        id="circle"
+                        d="M 100, 100
+                           m -80, 0
+                           a 80,80 0 1,1 160,0
+                           a 80,80 0 1,1 -160,0"
+                        fill="none"
+                    />
+                    <text class="curved-text-path">
+                        <textPath href="#circle" startOffset="0%">
+                            Be yourself. Let who you are shine through
+                        </textPath>
+                    </text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
